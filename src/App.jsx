@@ -580,7 +580,6 @@ const featured = {
   title: 'layba.dev',
   status: 'this site',
   short: "The site you're currently on.",
-  desc: "The site you're on. React, Vite, and React Router with plain CSS instead of a component library. The hero is a pixel wordmark over a starfield, with film grain over the whole site. Navigation is a terminal panel where you click a destination or type its number, and the top bar has a clock and an XP meter that fills as you click around. Projects open as folders in place instead of separate pages. Images are WebP and routes scroll back to the top.",
   tags: ['React', 'Vite', 'React Router', 'Pixel Art', 'CSS', 'Canva'],
   links: [
     { href: 'https://layba.dev', label: 'live' },
@@ -596,7 +595,6 @@ const projects = [
     title: '3LI3LI',
     instagram: { href: 'https://www.instagram.com/3li3lielieli', label: '@3li3lielieli' },
     short: 'A site for singer, songwriter, and DJ 3LI3LI.',
-    desc: 'A Y2K/vaporwave site for independent music artist 3LI3LI. React, Vite, and CSS Modules across multiple routes, with an AIM-style intro window, a scrolling Y2K ticker bar, and a sparkle cursor. The music page runs a Spotify embed, ElfSight pulls in her latest TikTok and Instagram posts automatically, and fans can buy and download her EP through a Web3Forms and Cash App setup.',
     tags: ['React', 'Vite', 'CSS Modules', 'Elfsight', 'Spotify Embed', 'Web3Forms API'],
     links: [
       { href: 'https://3li3li.com', label: 'live' },
@@ -609,7 +607,6 @@ const projects = [
     title: 'themichiferqueen',
     instagram: { href: 'https://instagram.com/themichiferqueen', label: '@themichiferqueen' },
     short: 'A site for independent author and artist Jasmine Plaskon.',
-    desc: 'A retro-pixel/Y2K site for independent author and artist Jasmine Plaskon. Next.js, TypeScript, and Tailwind across stories, blog, gallery, lore, and shop, with an 18+ age gate, a floating Spotify player, and a gallery for her art and video. Sanity lets her run every page and post her own work without touching code, and readers can buy her books through a Stripe shop or keep up through a Web3Forms newsletter.',
     tags: ['Next.js', 'React', 'TypeScript', 'Sanity CMS', 'Stripe API', 'Tailwind CSS', 'Spotify Embed', 'Web3Forms API'],
     links: [
       { href: 'https://themichiferqueen.com', label: 'live' },
@@ -619,11 +616,20 @@ const projects = [
     slug: 'dollie-exe',
     title: 'dollie.exe',
     short: 'A cozy pixel dress-up game where you style a doll and her room.',
-    desc: 'A cozy pixel dress-up game set in a moonlit bedroom. React and Vite with the room and doll made in pixel art. Players can switch between body types, curly, coily, wavy, and straight hairstyles, braids, twists, locs, hijabs, tops, bottoms, and dresses, and recolor everything with a color picker or hex code. Looks save in the browser and download as small transparent PNG icons with credit built into the file.',
     tags: ['React', 'Vite', 'Pixel Art', 'CSS'],
     links: [
       { href: 'https://dollieexe.vercel.app', label: 'live' },
       { href: 'https://github.com/laybuh/dollhouse.exe', label: 'github' },
+    ]
+  },
+  {
+    slug: 'pixel-pomodoro',
+    title: 'pixel pomodoro',
+    short: 'A cozy pixel art pomodoro timer.',
+    tags: ['JavaScript', 'HTML', 'CSS', 'Pixel Art', 'PWA', 'Web Push API', 'Upstash QStash', 'Vercel Functions'],
+    links: [
+      { href: 'https://pixelpomodoro.vercel.app', label: 'live' },
+      { href: 'https://github.com/laybuh/pomodoro', label: 'github' },
     ]
   },
   {
@@ -632,7 +638,6 @@ const projects = [
     alt: 'lunev',
     title: 'lunev',
     short: 'A mental wellness and productivity app that brings tasks, journaling, mood tracking, and focus tools into one private space.',
-    desc: 'A full-stack mental wellness and productivity app that pulls tasks, journaling, mood tracking, affirmations, and focus tools into one private space. React, Vite, and Tailwind up front, with Node.js, Express, and PostgreSQL behind it. Everything a user writes is encrypted with AES-256-GCM before it reaches the database, so a leak would only expose unreadable ciphertext. Auth is hardened with JWT refresh-token rotation and reuse detection, bcrypt hashing, two-step email verification, rate limiting, CSRF checks, a strict Content-Security-Policy, and idle session timeout.',
     tags: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'PostgreSQL', 'JWT', '2FA', 'AES-256-GCM', 'bcrypt'],
     links: [
       { href: 'https://lunev.app', label: 'live' },
@@ -647,7 +652,6 @@ const projects = [
     title: 'moonfade',
     short: 'A goal and intention tracker where each intention is represented by a virtual candle you light as you commit to it.',
     preview: moonfadePhoto,
-    desc: "A pastel desktop-OS site for lighting virtual candles tied to goals and intentions. Next.js, TypeScript, and CSS across the altar, history, and account pages, with a main candle at the new moon that lasts the whole cycle and phase candles that only light while their phase is out. Moon phase data comes from the U.S. Naval Observatory, with a local calculation as a backup when that is down, and Postgres on Supabase stores the candles so people can search, edit, and put out their own intentions.",
     tags: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Supabase', 'USNO API', 'JWT Auth', 'CSS Animation', 'PWA'],
     links: [
       { href: 'https://moonfade.vercel.app', label: 'live' },
@@ -660,7 +664,6 @@ const projects = [
     title: 'haze.fm',
     short: 'A music discovery app that builds playlists from a mood or an artist.',
     note: 'Work in progress: it runs on a free tier, so it may be rate limited.',
-    desc: 'A music discovery app that builds playlists from a mood or a favorite artist. Next.js and TypeScript, with Last.fm mapping emotional tags to tracks and the YouTube Data API streaming full songs in-app. Custom mood-to-tag logic, real-time playlist generation, shuffle, skip, and regenerate controls, and cycling background scenes to set the tone.',
     tags: ['Next.js', 'TypeScript', 'Last.fm API', 'YouTube API', 'Tailwind CSS'],
     links: [
       { href: 'https://hazefm.vercel.app', label: 'live' },
@@ -673,7 +676,6 @@ const projects = [
     alt: 'Anime Search Terminal',
     title: 'anime search terminal',
     short: 'A search terminal for finding anime.',
-    desc: 'A React and Vite app wired to the Jikan API for live MyAnimeList data. Search by title, filter by type, genre, and minimum score, then sort by rating or name. Each result shows cover art, score, and a hover-to-reveal synopsis, with a light/dark toggle and a responsive dark neon interface.',
     tags: ['React', 'Vite', 'Jikan API'],
     links: [
       { href: 'https://animesearcher.vercel.app', label: 'live' },
@@ -686,7 +688,6 @@ const projects = [
     alt: 'Angular World Map',
     title: 'world data map',
     short: 'An interactive world map that pulls live country data.',
-    desc: 'An interactive world map in Angular and TypeScript, pulling live country data from the World Bank API. Click any country on the SVG map to see its name, capital, region, income level, and coordinates in a sidebar. Uses Angular routing, HttpClient, and event binding. Started as a university project, then extended and deployed on my own.',
     tags: ['Angular', 'TypeScript', 'World Bank API', 'SVG'],
     links: [
       { href: 'https://layba-map.vercel.app', label: 'live' },
