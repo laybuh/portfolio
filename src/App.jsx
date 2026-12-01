@@ -625,7 +625,7 @@ const projects = [
   {
     slug: 'pixel-pomodoro',
     title: 'pixel pomodoro',
-    short: 'A cozy pixel art pomodoro timer.',
+    short: 'A cozy pomodoro timer featuring my own pixel art.',
     tags: ['JavaScript', 'HTML', 'CSS', 'Pixel Art', 'PWA', 'Web Push API', 'Upstash QStash', 'Vercel Functions'],
     links: [
       { href: 'https://pixelpomodoro.vercel.app', label: 'live' },
