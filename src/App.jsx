@@ -10,10 +10,12 @@ import eliPhoto from './assets/3li3li.webp'
 import michiferqueenPhoto from './assets/themichiferqueen.webp'
 import laybadevPhoto from './assets/laybadev.webp'
 import y2kFemininePhoto from './assets/y2k-feminine-tech.webp'
-import { startMoonRoom } from './moonRoom'
-import avatarPhoto from './assets/avatar.webp'
-import avatarPhoto2 from './assets/avatar2.webp'
-import folderArt from './assets/folder.webp'
+import faceaibiasPhoto from './assets/faceaibias.webp'
+import orbitrPhoto from './assets/orbitr.webp'
+import dolliePhoto from './assets/dollie.webp'
+import pomodoroPhoto from './assets/pomodoro.webp'
+import heroRoom from './assets/hero-room.png'
+import laybaPortrait from './assets/layba-portrait.webp'
 
 function useReveal(key) {
   useEffect(() => {
@@ -55,35 +57,50 @@ function ScrollToTop() {
   return null
 }
 
+const MAST_LINKS = [
+  { label: 'home', to: '/' },
+  { label: 'about', to: '/about' },
+  { label: 'projects', to: '/projects' },
+  { label: 'contact', to: '/contact' },
+]
+
+function SiteNav() {
+  const { pathname } = useLocation()
+
+  return (
+    <nav className="mast-nav" aria-label="Main">
+      {MAST_LINKS.map(link => (
+        <Link
+          key={link.to}
+          to={link.to}
+          className={link.to === pathname ? 'mast-nav-on' : undefined}
+        >
+          {link.label}
+        </Link>
+      ))}
+    </nav>
+  )
+}
+
 function Masthead() {
-  const phone = usePhone()
+  const { pathname } = useLocation()
+  const below = pathname !== '/'
 
   return (
     <header className="mast" id="top">
-      <Link to="/" className="mast-sign" data-reveal aria-label="layba.dev home">layba.dev</Link>
-      <p className="mast-spine" data-reveal data-delay="3">LAYBA K.</p>
-      <img
-        className="mast-folder"
-        data-reveal
-        data-delay="1"
-        src={folderArt}
-        alt="Portfolio, software engineer, full stack dev"
-        width="1203"
-        height="971"
-      />
-      {phone
-        ? (
-          <Link className="mast-enter" to="/#enter" data-reveal data-delay="2">
-            enter
-            <span className="mast-enter-ring" aria-hidden="true">&rarr;</span>
-          </Link>
-        )
-        : (
-          <a className="mast-enter" href="#enter" data-reveal data-delay="2">
-            enter
-            <span className="mast-enter-ring" aria-hidden="true">&darr;</span>
-          </a>
-        )}
+      <div className="mast-room" aria-hidden="true">
+        <img className="mast-room-art" src={heroRoom} alt="" />
+      </div>
+      <p className="mast-title" data-reveal data-delay="2">
+        <span>Hi, I&rsquo;m</span>
+        <em>Layba<b>.</b><i className="mast-caret" aria-hidden="true" /></em>
+      </p>
+      {below && (
+        <a className="mast-enter" href="#enter" data-reveal data-delay="3">
+          enter
+          <span className="mast-enter-ring" aria-hidden="true">&darr;</span>
+        </a>
+      )}
     </header>
   )
 }
@@ -110,8 +127,6 @@ function usePhone() {
   }, [])
   return phone
 }
-const HALF_SPOTS = [118, 306]
-
 function GameHelp({ room = false }) {
   const ref = useRef(null)
   const id = useId()
@@ -154,63 +169,6 @@ function GameHelp({ room = false }) {
           <li><b>the logos</b> linkedin, instagram, github, ko-fi</li>
         </ul>
       )}
-    </div>
-  )
-}
-
-function RoomTag({ tag, className, style }) {
-  if (tag.href) {
-    return (
-      <a href={tag.href} target="_blank" rel="noreferrer" className={className} style={style}>
-        {tag.label}
-      </a>
-    )
-  }
-  return (
-    <Link to={tag.to} className={className} style={style}>
-      {tag.label}
-    </Link>
-  )
-}
-
-function MoonRoom() {
-  const mainRef = useRef(null)
-  const grainRef = useRef(null)
-  const roomRef = useRef(null)
-  const [half, setHalf] = useState(0)
-
-  useEffect(() => {
-    const room = startMoonRoom(mainRef.current, grainRef.current)
-    roomRef.current = room
-    room.placeAt(HALF_SPOTS[0])
-    return room.stop
-  }, [])
-
-  const goHalf = (h) => {
-    setHalf(h)
-    roomRef.current.walkTo(HALF_SPOTS[h])
-  }
-
-  return (
-    <div className="moon-stage">
-      <nav className="moon-nav">
-        {ROOM_TAGS.map(tag => (
-          <RoomTag key={tag.label} tag={tag} />
-        ))}
-      </nav>
-      <div className="moon-view">
-        <div className={half ? 'moon-room moon-room-right' : 'moon-room'}>
-          <canvas ref={mainRef} className="moon-main" width="376" height="197" aria-label="Layba's bedroom" />
-          <canvas ref={grainRef} className="moon-grain" width="376" height="197" aria-hidden="true" />
-          <div className="moon-vignette" aria-hidden="true" />
-          {ROOM_TAGS.map(tag => (
-            <RoomTag key={tag.label} tag={tag} className="moon-tag" style={{ left: `${((tag.x - 24) / 376) * 100}%`, top: `${(tag.y / 197) * 100}%` }} />
-          ))}
-        </div>
-        {half === 0
-          ? <button type="button" className="moon-arrow moon-arrow-right" onClick={() => goHalf(1)} aria-label="Look right">&gt;</button>
-          : <button type="button" className="moon-arrow moon-arrow-left" onClick={() => goHalf(0)} aria-label="Look left">&lt;</button>}
-      </div>
     </div>
   )
 }
@@ -287,20 +245,6 @@ function GameShell({ line, onHome, help = false, children }) {
         </div>
       </div>
     </section>
-  )
-}
-
-const HOME_LINE = "Welcome to my portfolio! I'm Layba. I'm a software engineer who likes building aesthetic digital experiences for myself and others."
-const HOME_LINE_SHORT = "Welcome to my portfolio! I'm Layba. I like building aesthetic digital experiences."
-
-function Home() {
-  const [run, setRun] = useState(0)
-  const phone = usePhone()
-
-  return (
-    <GameShell line={phone ? HOME_LINE_SHORT : HOME_LINE} onHome={() => setRun(r => r + 1)} help>
-      <MoonRoom key={run} />
-    </GameShell>
   )
 }
 
@@ -398,40 +342,23 @@ const DESK_ICONS = [
 ]
 
 const SKILLS = [
-  'JavaScript', 'TypeScript', 'HTML', 'CSS', 'React', 'Next.js', 'Angular', 'Bootstrap', 'Vite', 'PWA',
-  'Java', 'Spring Boot', 'Node.js', 'Python', 'FastAPI', 'C#', '.NET', 'C++', 'Kotlin', 'Android',
-  'RESTful APIs', 'OOP', 'PostgreSQL', 'MySQL', 'Git', 'Gradle', 'Docker', 'AWS',
-  'Linux', 'Vercel', 'Jest', 'VS Code', 'Visual Studio', 'Agile',
+  'JavaScript', 'TypeScript', 'Python', 'Java', 'C#', 'C++', 'Kotlin', 'HTML', 'CSS',
+  'React', 'Next.js', 'Angular', 'RxJS', 'Vite', 'Tailwind CSS', 'Bootstrap', 'PWA', 'Canvas API',
+  'Node.js', 'Express', 'Spring Boot', 'Flask', 'FastAPI', '.NET',
+  'scikit-learn', 'NumPy', 'pandas',
+  'PostgreSQL', 'MySQL', 'Supabase', 'Sanity CMS',
+  'Data Encryption', 'Stripe API',
+  'AWS', 'Vercel', 'Docker', 'Linux', 'Android',
+  'Git', 'Jest', 'Vitest', 'Figma', 'Canva', 'Pixel Art',
 ]
 
-function SkillList() {
-  return (
-    <div className="skill-chips">
-      {SKILLS.map(item => <span key={item}>{item}</span>)}
-    </div>
-  )
-}
-
 const CERTS = [
-  ['Python Full Stack Developer (Python + React Intern)', 'Oriented In Silence Designs Inc. · Riipen'],
+  ['Python Full Stack Developer (Python + React Intern)', 'Oriented In Silence Designs Inc. \u00b7 Riipen'],
   ['AWS Certified Cloud Practitioner', 'Amazon Web Services Training and Certification'],
   ['ITIL 4 Foundation Certificate in IT Service Management', 'PeopleCert'],
   ['WGU Certificate: Back-End Developer', 'Western Governors University'],
   ['WGU Certificate: Front-End Developer', 'Western Governors University'],
 ]
-
-function CertList() {
-  return (
-    <ul className="cert-list">
-      {CERTS.map(([name, from]) => (
-        <li key={name}>
-          <span className="cert-name">{name}</span>
-          <span className="cert-from">{from}</span>
-        </li>
-      ))}
-    </ul>
-  )
-}
 
 const ORIGIN = { x: 0, y: 0 }
 
@@ -529,174 +456,180 @@ function Desktop({ onReopen, children }) {
   )
 }
 
-function About() {
-  const { open, reopen, win } = useDeskWindows(['about', 'skills', 'certs'])
+const SOCIALS = [
+  ['Email', 'mailto:hello@layba.dev'],
+  ['GitHub', 'https://github.com/laybuh'],
+  ['LinkedIn', 'https://linkedin.com/in/laybas'],
+  ['Instagram', 'https://www.instagram.com/layba.dev'],
+  ['Ko-fi', 'https://ko-fi.com/layba'],
+]
 
+const STORY = [
+  'My experience taught me to break down hard problems and explain them clearly, which makes me a better developer. I care a lot about the user experience and getting the details right.',
+  "Right now I'm focused on UX/UI and getting better at creative coding, while challenging my current skills and learning how to improve them more efficiently.",
+  "Outside of coding, you'll find me with my cats, keeping up with fashion and beauty, or hunting for good Thai food, usually with a coffee or matcha in hand.",
+]
+
+function About() {
   return (
-    <GameShell line="Here's more about me!">
-      <Desktop onReopen={reopen}>
-        {open.about && (
-          <DeskWindow title="about_me.txt" className="desk-win-main" {...win('about')}>
-            <div className="desk-doc">
-              <div className="about-avatars">
-                <img className="about-avatar" src={avatarPhoto} alt="Layba" />
-                <img className="about-avatar" src={avatarPhoto2} alt="Layba" />
-              </div>
-              <h2>PROFILE</h2>
-              <p>I'm Layba, a software engineer and full-stack developer who likes building things that are both functional and beautiful.</p>
-              <p>My experience taught me to break down hard problems and explain them clearly, which makes me a better developer. I care a lot about the user experience and getting the details right.</p>
-              <p>Right now I'm focused on UX/UI and getting better at creative coding, while challenging my current skills and learning how to improve them more efficiently.</p>
-              <p>Outside of coding, you'll find me with my cats, keeping up with fashion and beauty, or hunting for good Thai food, usually with a coffee or matcha in hand.</p>
-              <div className="desk-skills-inline">
-                <SkillList />
-                <CertList />
-              </div>
-            </div>
-          </DeskWindow>
-        )}
-        {open.skills && (
-          <DeskWindow title="skills.exe" className="desk-win-skills" {...win('skills')}>
-            <div className="desk-doc">
-              <SkillList />
-            </div>
-          </DeskWindow>
-        )}
-        {open.certs && (
-          <DeskWindow title="certs.txt" className="desk-win-certs" {...win('certs')}>
-            <div className="desk-doc">
-              <CertList />
-            </div>
-          </DeskWindow>
-        )}
-      </Desktop>
-    </GameShell>
+    <section className="about-page" id="enter">
+      <h1 className="about-title">About<b>.</b></h1>
+
+      <div className="about-grid">
+        <aside className="about-side">
+          <img className="about-shot" src={laybaPortrait} alt="Layba" />
+        </aside>
+
+        <div className="about-main">
+          <p className="about-lead">I&rsquo;m Layba. I&rsquo;m a software engineer who likes building aesthetic digital experiences for myself and others.</p>
+          <div className="about-copy">
+            {STORY.map(line => <p key={line}>{line}</p>)}
+          </div>
+
+          <details className="about-drop">
+            <summary>Socials</summary>
+            <ul className="about-cards about-cards-grid">
+              {SOCIALS.map(([name, href]) => (
+                <li key={name}>
+                  <a
+                    href={href}
+                    target={href.startsWith('mailto:') ? undefined : '_blank'}
+                    rel={href.startsWith('mailto:') ? undefined : 'noreferrer'}
+                  >
+                    <strong>{name}</strong>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+
+          <details className="about-drop">
+            <summary>Skills</summary>
+            <ul className="about-cards about-cards-grid">
+              {SKILLS.map(item => (
+                <li key={item}><strong>{item}</strong></li>
+              ))}
+            </ul>
+          </details>
+
+          <details className="about-drop">
+            <summary>Notable certifications</summary>
+            <ul className="about-cards">
+              {CERTS.map(([name, from]) => (
+                <li key={name}>
+                  <strong>{name}</strong>
+                  <span>{from}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
   )
 }
 
 const featured = {
   slug: 'layba-dev',
   img: laybadevPhoto,
-  alt: 'layba.dev',
   title: 'layba.dev',
-  status: 'this site',
   short: "The site you're currently on.",
-  tags: ['React', 'Vite', 'React Router', 'Pixel Art', 'CSS', 'Canva'],
-  links: [
-    { href: 'https://layba.dev', label: 'live' },
-    { href: 'https://github.com/laybuh/portfolio', label: 'github' },
-  ]
+  tags: ['React', 'Vite', 'React Router', 'CSS', 'Figma', 'Pixel Art', 'Web3Forms API'],
+  live: 'https://layba.dev',
 }
 
 const projects = [
   {
-    slug: '3li3li',
-    img: eliPhoto,
-    alt: '3LI3LI',
-    title: '3LI3LI',
-    instagram: { href: 'https://www.instagram.com/3li3lielieli', label: '@3li3lielieli' },
-    short: 'A site for singer, songwriter, and DJ 3LI3LI.',
-    tags: ['React', 'Vite', 'CSS Modules', 'Elfsight', 'Spotify Embed', 'Web3Forms API'],
-    links: [
-      { href: 'https://3li3li.com', label: 'live' },
-    ]
-  },
-  {
-    slug: 'themichiferqueen',
-    img: michiferqueenPhoto,
-    alt: 'themichiferqueen',
-    title: 'themichiferqueen',
-    instagram: { href: 'https://instagram.com/themichiferqueen', label: '@themichiferqueen' },
-    short: 'A site for independent author and artist Jasmine Plaskon.',
-    tags: ['Next.js', 'React', 'TypeScript', 'Sanity CMS', 'Stripe API', 'Tailwind CSS', 'Spotify Embed', 'Web3Forms API'],
-    links: [
-      { href: 'https://themichiferqueen.com', label: 'live' },
-    ]
-  },
-  {
-    slug: 'dollie-exe',
-    title: 'dollie.exe',
-    short: 'A cozy pixel dress-up game where you style a doll and her room.',
-    tags: ['React', 'Vite', 'Pixel Art', 'CSS'],
-    links: [
-      { href: 'https://dollieexe.vercel.app', label: 'live' },
-      { href: 'https://github.com/laybuh/dollhouse.exe', label: 'github' },
-    ]
-  },
-  {
-    slug: 'pixel-pomodoro',
-    title: 'pixel pomodoro',
-    short: 'A cozy pomodoro timer featuring my own pixel art.',
-    tags: ['JavaScript', 'HTML', 'CSS', 'Pixel Art', 'PWA', 'Web Push API', 'Upstash QStash', 'Vercel Functions'],
-    links: [
-      { href: 'https://pixelpomodoro.vercel.app', label: 'live' },
-      { href: 'https://github.com/laybuh/pomodoro', label: 'github' },
-    ]
+    slug: 'faceaibias',
+    img: faceaibiasPhoto,
+    title: 'measuring gender and race bias in face ai',
+    short: "Created as part of a student research project analyzing gender and racial bias in facial analysis AI. Research by Zunaira (student researcher) and the software design and development by layba.dev. Built on DeepFace AI and the FairFace dataset. Awarded first place at the student's science fair.",
+    tags: ['Python', 'Flask', 'Jinja', 'scikit-learn', 'NumPy', 'pandas', 'deepface', 'TensorFlow', 'MTCNN', 'FairFace', 'JavaScript', 'HTML', 'CSS', 'Figma'],
+    live: 'https://faceaibias.vercel.app',
   },
   {
     slug: 'lunev',
     img: dospacePhoto,
-    alt: 'lunev',
     title: 'lunev',
     short: 'A mental wellness and productivity app that brings tasks, journaling, mood tracking, and focus tools into one private space.',
-    tags: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'PostgreSQL', 'JWT', '2FA', 'AES-256-GCM', 'bcrypt'],
-    links: [
-      { href: 'https://lunev.app', label: 'live' },
-      { href: 'https://github.com/laybuh/todo-frontend', label: 'github (FE)' },
-      { href: 'https://github.com/laybuh/todo-app', label: 'github (BE)' },
-    ]
+    tags: ['React', 'Vite', 'Tailwind CSS', 'React Router', 'Framer Motion', 'Recharts', 'Axios', 'Node.js', 'Express', 'PostgreSQL', 'Supabase', 'JWT', '2FA', 'bcrypt', 'AES-256-GCM', 'Helmet', 'Resend'],
+    live: 'https://lunev.app',
+  },
+  {
+    slug: 'orbitr',
+    img: orbitrPhoto,
+    title: 'orbitr',
+    short: 'A hormonal and reproductive health support app in progress.',
+    tags: ['Angular', 'TypeScript', 'SCSS', 'RxJS', 'PWA', 'Service Worker', 'Web Crypto', 'jsPDF', 'localStorage', 'Vitest'],
+  },
+  {
+    slug: '3li3li',
+    img: eliPhoto,
+    title: '3LI3LI',
+    short: 'A site for singer, songwriter, and DJ 3LI3LI.',
+    tags: ['React', 'Vite', 'CSS Modules', 'Elfsight', 'Spotify Embed', 'Web3Forms API'],
+    live: 'https://3li3li.com',
+  },
+  {
+    slug: 'themichiferqueen',
+    img: michiferqueenPhoto,
+    title: 'themichiferqueen',
+    short: 'A site for independent author and artist Jasmine Plaskon.',
+    tags: ['Next.js', 'React', 'TypeScript', 'Sanity CMS', 'Stripe API', 'Tailwind CSS', 'Spotify Embed', 'Web3Forms API'],
+    live: 'https://themichiferqueen.com',
   },
   {
     slug: 'moonfade',
     img: moonfadePhoto,
-    alt: 'Moonfade',
     title: 'moonfade',
     short: 'A goal and intention tracker where each intention is represented by a virtual candle you light as you commit to it.',
-    preview: moonfadePhoto,
     tags: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Supabase', 'USNO API', 'JWT Auth', 'CSS Animation', 'PWA'],
-    links: [
-      { href: 'https://moonfade.vercel.app', label: 'live' },
-    ]
+    live: 'https://moonfade.vercel.app',
+  },
+  {
+    slug: 'dollie-exe',
+    img: dolliePhoto,
+    title: 'dollie.exe',
+    short: 'A cozy pixel dress-up game where the doll and her room can be styled, featuring my own pixel art recolored and shaded in code.',
+    tags: ['JavaScript', 'React', 'Vite', 'Canvas API', 'CSS', 'Pixel Art'],
+    live: 'https://dollieexe.vercel.app',
+  },
+  {
+    slug: 'pixel-pomodoro',
+    img: pomodoroPhoto,
+    title: 'pixel pomodoro',
+    short: 'A cozy pomodoro timer featuring my own pixel art.',
+    tags: ['JavaScript', 'HTML', 'CSS', 'Pixel Art', 'PWA', 'Web Push API', 'Upstash QStash', 'Vercel Functions'],
+    live: 'https://pixelpomodoro.vercel.app',
   },
   {
     slug: 'haze-fm',
     img: hazefmPhoto,
-    alt: 'haze.fm',
     title: 'haze.fm',
     short: 'A music discovery app that builds playlists from a mood or an artist.',
     note: 'Work in progress: it runs on a free tier, so it may be rate limited.',
     tags: ['Next.js', 'TypeScript', 'Last.fm API', 'YouTube API', 'Tailwind CSS'],
-    links: [
-      { href: 'https://hazefm.vercel.app', label: 'live' },
-      { href: 'https://github.com/laybuh/hazefm', label: 'github' },
-    ]
+    live: 'https://hazefm.vercel.app',
   },
   {
     slug: 'anime-search-terminal',
     img: animePhoto,
-    alt: 'Anime Search Terminal',
     title: 'anime search terminal',
     short: 'A search terminal for finding anime.',
     tags: ['React', 'Vite', 'Jikan API'],
-    links: [
-      { href: 'https://animesearcher.vercel.app', label: 'live' },
-      { href: 'https://github.com/laybuh/anime-search', label: 'github' },
-    ]
+    live: 'https://animesearcher.vercel.app',
   },
   {
     slug: 'angular-world-map',
     img: mapPhoto,
-    alt: 'Angular World Map',
     title: 'world data map',
     short: 'An interactive world map that pulls live country data.',
     tags: ['Angular', 'TypeScript', 'World Bank API', 'SVG'],
-    links: [
-      { href: 'https://layba-map.vercel.app', label: 'live' },
-      { href: 'https://github.com/laybuh/angular-map/', label: 'github' },
-    ]
+    live: 'https://layba-map.vercel.app',
   },
 ]
 
-const allProjects = [featured, ...projects]
+const allProjects = [...projects, featured]
 
 const posts = [
   {
@@ -722,121 +655,42 @@ const posts = [
   },
 ]
 
-function FolderGrid({ items, icon, keep, renderPanel }) {
-  const [openKey, setOpenKey] = useState(null)
-  const [aboutKey, setAboutKey] = useState(null)
-  const panelRef = useRef(null)
-  const perRow = 2
-  const active = items.find(item => item.slug === openKey)
-  const activeRow = active ? Math.floor(items.indexOf(active) / perRow) : -1
-
-  useEffect(() => {
-    panelRef.current?.scrollIntoView({ block: 'nearest' })
-  }, [openKey, aboutKey])
-
-  useEffect(() => {
-    if (!openKey) return undefined
-    const onDown = (e) => {
-      if (e.target.closest(`.proj-folder, .proj-panel, ${keep}`)) return
-      setOpenKey(null)
-      setAboutKey(null)
-    }
-    document.addEventListener('pointerdown', onDown)
-    return () => document.removeEventListener('pointerdown', onDown)
-  }, [openKey, keep])
-
-  const toggle = (key) => {
-    setOpenKey(cur => (cur === key ? null : key))
-    setAboutKey(null)
-  }
-
-  return (
-    <div className="desk-doc proj-grid">
-      {items.map((item, i) => {
-        const endOfRow = (i + 1) % perRow === 0 || i === items.length - 1
-        return (
-          <Fragment key={item.slug}>
-            <button
-              type="button"
-              className={openKey === item.slug ? 'proj-folder proj-folder-on' : 'proj-folder'}
-              aria-expanded={openKey === item.slug}
-              onClick={() => toggle(item.slug)}
-            >
-              <PixelIcon name={icon} />
-              <span>{item.title}</span>
-            </button>
-            {endOfRow && Math.floor(i / perRow) === activeRow && (
-              <div className="proj-panel" ref={panelRef}>
-                {renderPanel(active, {
-                  aboutOpen: aboutKey === active.slug,
-                  aboutButton: (
-                    <button type="button" className={aboutKey === active.slug ? 'proj-btn proj-btn-on' : 'proj-btn'} onClick={() => setAboutKey(cur => (cur === active.slug ? null : active.slug))}>
-                      about
-                    </button>
-                  ),
-                })}
-              </div>
-            )}
-          </Fragment>
-        )
-      })}
-    </div>
-  )
-}
-
 function Projects() {
-  const { open, show, win } = useDeskWindows(['web'])
-  const [preview, setPreview] = useState(null)
-
-  const openPreview = (project) => {
-    setPreview(project)
-    show('preview')
-  }
-
   return (
-    <GameShell line="This page is still under construction and will be updated with more projects, but in the meantime, enjoy the projects that are listed!">
-      <Desktop onReopen={() => show('web')}>
-        {open.web && (
-          <DeskWindow title="projects.exe" className="desk-win-web" {...win('web')}>
-            <FolderGrid
-              items={allProjects}
-              icon="projects"
-              keep=".desk-win-preview"
-              renderPanel={(project, { aboutOpen, aboutButton }) => {
-                const live = project.links.find(link => link.label === 'live')
-                return (
-                  <>
-                    <p className="proj-panel-name">~/{project.title}/</p>
-                    <div className="proj-panel-btns">
-                      {aboutButton}
-                      {live
-                        ? <a className="proj-btn" href={live.href} target="_blank" rel="noreferrer">visit</a>
-                        : <button type="button" className="proj-btn" onClick={() => openPreview(project)}>preview</button>}
-                    </div>
-                    {aboutOpen && (
-                      <>
-                        <p className="proj-panel-desc">
-                          {project.short}
-                          {project.note && <em className="proj-note">{project.note}</em>}
-                        </p>
-                        <div className="skill-chips proj-panel-tags">
-                          {project.tags.map(tag => <span key={tag}>{tag}</span>)}
-                        </div>
-                      </>
+    <section className="proj-page" id="enter">
+      <h1 className="about-title">Projects<b>.</b></h1>
+      <ol className="pdex">
+        {allProjects.map((project, i) => {
+          return (
+            <li key={project.slug}>
+              <details className="pdex-row">
+                <summary>
+                  <span className="pdex-num">{String(i + 1).padStart(2, '0')}<b>.</b></span>
+                  <span className="pdex-name">{project.title}</span>
+                </summary>
+                <div className="pdex-body">
+                  <img src={project.img} alt="" loading="lazy" />
+                  <div className="pdex-info">
+                    <p>{project.short}</p>
+                    {project.note && <p className="pdex-note">{project.note}</p>}
+                    {project.tags.length > 0 && (
+                      <ul className="pdex-stack">
+                        {project.tags.map(tag => <li key={tag}>{tag}</li>)}
+                      </ul>
                     )}
-                  </>
-                )
-              }}
-            />
-          </DeskWindow>
-        )}
-        {open.preview && preview && (
-          <DeskWindow title={`${preview.title}.png`} className="desk-win-preview" {...win('preview')}>
-            <img className="proj-preview-img" src={preview.preview} alt={`${preview.title} preview`} />
-          </DeskWindow>
-        )}
-      </Desktop>
-    </GameShell>
+                    <div className="pdex-links">
+                      {project.live
+                        ? <a href={project.live} target="_blank" rel="noreferrer">visit site</a>
+                        : <span className="pdex-wip">coming soon</span>}
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </li>
+          )
+        })}
+      </ol>
+    </section>
   )
 }
 
@@ -888,22 +742,24 @@ function Blog() {
 }
 
 function Contact() {
-  const { open, show, win } = useDeskWindows(['contact'])
-
   return (
-    <GameShell line="Do you want to work together? Do you have feedback, questions, or concerns? Do you just want to say hi? Send me a message, and I will get back to you!">
-      <Desktop onReopen={() => show('contact')}>
-        {open.contact && (
-          <DeskWindow title="contact.exe" className="desk-win-web desk-win-contact" {...win('contact')}>
-            <div className="desk-doc">
-              <h2>Let's connect!</h2>
-              <p className="contact-hint">Send a message.</p>
-              <ContactForm />
-            </div>
-          </DeskWindow>
-        )}
-      </Desktop>
-    </GameShell>
+    <section className="ctc-page" id="enter">
+      <h1 className="about-title">Contact<b>.</b></h1>
+
+      <div className="ctc-grid">
+        <div className="ctc-side">
+          <p className="ctc-lead">
+            &mdash; Do you want to work together? Do you have feedback, questions, or concerns?
+            Do you just want to say hi? Send me a message, and I will get back to you.
+          </p>
+          <ul className="ctc-direct">
+            <li><a href="mailto:hello@layba.dev">hello@layba.dev</a></li>
+            <li><a href="https://www.instagram.com/layba.dev" target="_blank" rel="noreferrer">@layba.dev</a></li>
+          </ul>
+        </div>
+        <ContactForm />
+      </div>
+    </section>
   )
 }
 
@@ -916,11 +772,12 @@ function App() {
   return (
     <main>
       <ScrollToTop />
-      {(!phone || atCover) && <Masthead />}
+      <SiteNav />
+      {pathname !== '/about' && pathname !== '/projects' && pathname !== '/contact' && (!phone || atCover) && <Masthead />}
       {!(phone && atCover) && (
       <div className="page-content">
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={null} />
           <Route path="/about" element={<About />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/blog" element={<Blog />} />
