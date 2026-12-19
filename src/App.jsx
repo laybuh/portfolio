@@ -224,7 +224,7 @@ const projects = [
     slug: 'faceaibias',
     img: faceaibiasPhoto,
     title: 'measuring gender and race bias in face ai',
-    short: "Created as part of a student research project analyzing gender and racial bias in facial analysis AI. Research by Zunaira (student researcher) and the software design and development by layba.dev. Built on DeepFace AI and the FairFace dataset. Awarded first place at the student's science fair.",
+    short: "Created as part of a student research project analyzing gender and racial bias in facial analysis AI. Research concept by Zunaira (student researcher) and the software design and development by layba.dev. Built on DeepFace AI and the FairFace dataset. Awarded first place at the student's science fair.",
     tags: ['Python', 'Flask', 'Jinja', 'scikit-learn', 'NumPy', 'pandas', 'deepface', 'TensorFlow', 'MTCNN', 'FairFace', 'JavaScript', 'HTML', 'CSS', 'Figma'],
     live: 'https://faceaibias.vercel.app',
   },
