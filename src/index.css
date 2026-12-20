@@ -8,7 +8,7 @@
 
 :root {
   --pink: #f0a8d2;
-  --cyan: #f8d3e9;
+  --pink-light: #f8d3e9;
   --purple: #d392bb;
   --dark: #000000;
   --card-bg: rgba(255, 255, 255, 0.02);
@@ -161,7 +161,7 @@ h1 {
 }
 
 h1 span {
-  background: linear-gradient(120deg, var(--pink), var(--purple) 45%, var(--cyan) 70%, var(--pink));
+  background: linear-gradient(120deg, var(--pink), var(--purple) 45%, var(--pink-light) 70%, var(--pink));
   background-size: 100% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -190,7 +190,7 @@ button::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, var(--cyan), var(--pink), var(--purple));
+  background: linear-gradient(90deg, var(--pink-light), var(--pink), var(--purple));
   transform: translateX(-101%);
   transition: transform 0.4s ease;
   z-index: -1;
@@ -364,7 +364,7 @@ button:hover::before {
 }
 
 .contact-status-ok {
-  color: var(--cyan);
+  color: var(--pink-light);
 }
 
 .contact-status-err {
