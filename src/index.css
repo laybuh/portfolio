@@ -11,20 +11,13 @@
   --pink-light: #f8d3e9;
   --purple: #d392bb;
   --dark: #000000;
-  --card-bg: rgba(255, 255, 255, 0.02);
   --border: rgba(240, 168, 210, 0.12);
-  --border-hover: rgba(240, 168, 210, 0.34);
-  --text-muted: rgba(248, 211, 233, 0.75);
   --mono: 'Instrument Serif', Georgia, serif;
   --serif: 'Instrument Serif', Georgia, serif;
   --display: 'Instrument Serif', Georgia, serif;
   --sans: 'Instrument Serif', Georgia, serif;
   --pink-1: rgba(248, 211, 233, 0.9);
   --pink-2: rgba(240, 168, 210, 0.9);
-  --pink-3: rgba(211, 146, 187, 0.9);
-  --pink-4: rgba(184, 97, 152, 0.9);
-  --pink-5: rgba(130, 64, 106, 0.9);
-  --star: #fce3f2;
 }
 
 html {
@@ -32,14 +25,14 @@ html {
   background: var(--dark);
   min-height: 100%;
   scrollbar-gutter: stable;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
   background: var(--dark);
   color: #fff;
   font-family: var(--sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cg fill='%23f0a8d2'%3E%3Crect x='8' y='0' width='2' height='5'/%3E%3Crect x='8' y='13' width='2' height='5'/%3E%3Crect x='0' y='8' width='5' height='2'/%3E%3Crect x='13' y='8' width='5' height='2'/%3E%3Crect x='8' y='8' width='2' height='2'/%3E%3C/g%3E%3C/svg%3E") 9 9, crosshair;
 }
@@ -130,21 +123,6 @@ nav ul a:hover {
   width: 100%;
 }
 
-.hero {
-  flex: 1;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 0 5rem;
-  padding-top: 5rem;
-  position: relative;
-  overflow: hidden;
-  box-shadow:
-    inset 0 0 180px 30px rgba(0, 0, 0, 0.55),
-    inset 0 0 70px rgba(0, 0, 0, 0.4);
-}
-
 @keyframes caret-blink {
   0%, 50% { opacity: 1; }
   50.01%, 100% { opacity: 0; }
@@ -204,62 +182,6 @@ button:hover {
 
 button:hover::before {
   transform: translateX(0);
-}
-
-.about {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  padding: 10rem 5rem 8rem;
-  position: relative;
-  z-index: 1;
-  background: var(--card-bg);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-.projects {
-  min-height: 100vh;
-  padding: 10rem 3rem 5rem;
-  position: relative;
-  z-index: 1;
-}
-
-.blog {
-  min-height: 100vh;
-  padding: 10rem 3rem 5rem;
-  position: relative;
-  z-index: 1;
-}
-
-@media (max-width: 900px) {
-  .blog {
-    padding: 6.5rem 2rem 4rem;
-  }}
-
-.contact {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10rem 5rem 8rem;
-  position: relative;
-  z-index: 1;
-  overflow: hidden;
-  border-top: 1px solid var(--border);
-  background: var(--card-bg);
-}
-
-.contact::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(240, 168, 210, 0.04) 0%, transparent 70%);
-  pointer-events: none;
 }
 
 .contact-form {
@@ -376,24 +298,8 @@ button:hover::before {
     padding: 1.25rem 2rem;
   }
 
-  .hero {
-    padding: 0 2rem;
-  }
-
   h1 {
     font-size: 3.6rem;
-  }
-
-  .about {
-    padding: 8rem 2rem 6rem;
-  }
-
-  .projects {
-    padding: 6.5rem 2rem 4rem;
-  }
-
-  .contact {
-    padding: 8rem 2rem 6rem;
   }}
 
 @media (max-width: 600px) {
@@ -410,12 +316,6 @@ button:hover::before {
   nav ul a {
     font-size: 0.55rem;
     letter-spacing: 0.5px;
-  }
-
-  .hero {
-    justify-content: flex-start;
-    padding-top: 6.5rem;
-    padding-bottom: 3rem;
   }
 
   h1 {
@@ -446,27 +346,6 @@ button:hover::before {
     font-size: 0.5rem;
   }}
 
-@media (max-width: 600px) {
-  .hero {
-    min-height: 100svh;
-    justify-content: center;
-    padding-top: 7rem;
-  }}
-
-.hero {
-  align-items: center;
-  text-align: center;
-  background: #000;
-}
-
-.about {
-  position: relative;
-  overflow: hidden;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  background: #0a0708;
-}
-
 body::after {
   content: '';
   position: fixed;
@@ -482,35 +361,9 @@ body::after {
     animation: none;
   }}
 
-.hero {
-  height: 100svh;
-  min-height: 0;
-  padding: 1rem;
-  justify-content: center;
-}
-
-.game {
-  --side-w: 2.75rem;
-  --gap: 0.75rem;
-  --dlg-h: 4.75rem;
-  --room-w: min(1100px, calc(100vw - 2rem - var(--side-w) - var(--gap)), calc((100svh - 2rem - var(--dlg-h) - 1.25rem) * 376 / 197));
-  display: flex;
-  gap: var(--gap);
-}
-@media (max-width: 600px) {
-  .game {
-    --side-w: 2.5rem;
-    --dlg-h: 6.5rem;
-    --room-w: calc(100vw - 2rem - var(--side-w) - var(--gap));
-  }}
-
 :where(a, button, [tabindex]):focus-visible {
   outline: 2px dashed var(--pink);
   outline-offset: 2px;
-}
-
-.mast + .page-content .hero {
-  margin-top: clamp(3rem, 9vh, 8rem);
 }
 
 .mast {
@@ -711,11 +564,6 @@ body::after {
     font-size: clamp(3rem, 15vw, 4.4rem);
   }}
 
-@media (min-width: 601px) and (max-width: 900px) {
-  .game {
-    --dlg-h: 7.75rem;
-  }}
-
 @keyframes rule-draw {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
@@ -751,8 +599,7 @@ body::after {
     scroll-snap-type: y proximity;
   }
 
-  .mast,
-  .hero {
+  .mast{
     scroll-snap-align: start;
   }}
 
@@ -829,18 +676,18 @@ body::after {
   top: clamp(6rem, 14vh, 9rem);
 }
 
+.about-shot-glow {
+  filter:
+    drop-shadow(0 -46px 68px rgba(240, 168, 210, 0.5))
+    drop-shadow(0 -26px 40px rgba(240, 168, 210, 0.38));
+}
+
 .about-shot {
   display: block;
   width: 100%;
   height: auto;
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, #000 13%, #000 88%, transparent 100%),
-    linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0%, #000 13%, #000 88%, transparent 100%),
-    linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
-  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 75%, transparent 100%);
 }
 
 .about-lead {

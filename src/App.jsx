@@ -158,7 +158,9 @@ function About() {
 
       <div className="about-grid">
         <aside className="about-side">
-          <img className="about-shot" src={laybaPortrait} alt="Layba" />
+          <div className="about-shot-glow">
+            <img className="about-shot" src={laybaPortrait} alt="Layba" />
+          </div>
         </aside>
 
         <div className="about-main">
